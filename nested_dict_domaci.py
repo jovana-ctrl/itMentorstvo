@@ -26,8 +26,8 @@ for shop_name, items in proizvod.items():
             selected_item_total += items[key]
             num_of_items += 1
 
-            ## DOMACI
-        highest_price = max(items.values())
+## DOMACI
+highest_price = max(items["Hleb"] for items in proizvod.values())
 
 
 print("-"*20)
