@@ -12,21 +12,29 @@ products = {
 action = None
 while action not in ["ADD", "DELETE"]:
     print("What do you want to do?")
-    print("Add a product, delete a product or update a product?")
     print("Input ADD, DELETE: __________")
 
     action = input().upper()
-    print(action)
 
     if action == "ADD":
+
         added_product = input("Which product do you want to add?").lower()
-        cena = input(f"You added {added_product}, now add it's cena ___.")
-        kolicina = input(f"Add it's kolicina ___.")
 
-        products[added_product] = {"cena": cena, "kolicina": kolicina}
+        if added_product in products:
+        # Proverava da li proizvod postoji, ako postoji - dodaje na kolicinu
 
-        print(products)
-        break
+            kolicina = int(input(f"Add it's 'kolicina' ___"))
+            products[added_product]["kolicina"] += kolicina
+            print(products)
+        else:
+        # Ako proizvod ne postoji - pravi ga
+
+            cena = int(input(f"You added {added_product}, now add it's 'cena' ___"))
+            kolicina = int(input(f"Add it's 'kolicina' ___"))
+            products[added_product] = {"cena": cena, "kolicina": kolicina}
+
+        exit()
+
     elif action == "DELETE":
         deleted_product = input("Which product do you want to remove?")
 
@@ -37,6 +45,6 @@ while action not in ["ADD", "DELETE"]:
         else:
             print("Product not found.")
         break
+
     else:
         print("Invalid action.")
-
